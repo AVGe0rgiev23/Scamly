@@ -200,6 +200,8 @@ Task details (dependencies, "done when", hours per person) are in `BUILD_PLAN.md
 
 **W5-01 (Roberta).** The [public Word draft](competition/Scamly.docx) includes Roberta's implementation contribution and verified screenshots. The team still needs to add private author and mentor details and complete the teacher review.
 
+**W5-03 (shared).** The [editable Bulgarian defense deck](competition/scamly-defense-bg.pptx) has ten verified slides and speaker notes. The team still needs to add physical-phone and usability results and rehearse together.
+
 Open items from Weeks 1–3 (live checks): W1-13 `HEALTH_URL` secret + Supabase Site URL (Alex) · W2-05 push on a real phone (Alex) · ~~W2-06 real Brevo e-mail~~ (e-mail off since P-02) · W2-09 install + push on a phone (Roberta, part of P-01) · ~~W2-10 Bulgarian voice on a phone~~ (voice hidden since P-02) · ~~W3-09 production migration + Cron~~ (escalation removed in P-02) · learning notes W1-14, W2-12, W3-11 (Alex's sections).
 
 | ID range | Theme | Status |

@@ -26,6 +26,8 @@
 
 **1 December, W5-01.** The editable Word draft follows the planned competition format and uses placeholders so the team can fill in private details outside the public repository.
 
+**1 December, W5-03.** A ten-slide editable deck leaves time for the live demo and lets the team add test evidence after rehearsals.
+
 This file answers the jury question **"why this and not something else?"** for every technology, library, service, tool and important design choice in Scamly. It's written for us (Alex and Roberta) so we can defend each choice in our own words. Each entry is honest: it says what we gain **and what we lose**.
 
 Our constraints, which most answers come back to:
