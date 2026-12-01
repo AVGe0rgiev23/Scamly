@@ -12,6 +12,8 @@ The Android call receiver uses the ringing broadcast carrying the incoming-numbe
 
 Пазител reuses the web app's pairing endpoint. Its HTTP client restores the device cookies once per process and saves the cookie store after API responses so Supabase session rotation survives a restart.
 
+The native ring path uses a 1.5-second connect and read timeout for number lookup and 2.5 seconds for the family-alert request. Pairing has its own longer timeout. The local warning is already visible while the network requests run.
+
 > **How to use this file**
 >
 > - This file explains **what works, how it works and why it works like that**, for every part of Scamly that exists in the code today. It is for us (Alex and Roberta), for the documentation and for the oral defense.

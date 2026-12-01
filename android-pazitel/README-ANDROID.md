@@ -1,19 +1,13 @@
-# „Scamly Пазител“ — Android skeleton (tasks PZ-05 … PZ-09)
+# „Scamly Пазител“ for Android
 
-**Read this before touching anything else.** This was written by Alex's Claude
-Code session, by hand, with **no Android SDK or Gradle available to compile or run
-it**. It is a best-effort, carefully-reasoned skeleton, not verified code. Treat it
-the way you would treat a first draft from a teammate who had to work blind: likely
-mostly right, but not to be trusted until it builds and runs once.
+The companion shows a warning while a suspicious call rings and can alert the
+family through the Scamly backend. See BUILD_PLAN section 5c for the design.
 
-Full design and the "why" behind every decision: `docs/BUILD_PLAN.md` section 5c
-and `docs/pazitel-split.md`.
+## Build
 
-## Your very first step
-
-Build the project with JDK 17, Android SDK Platform 35 and Android SDK Build Tools
-34.0.0. Open `android-pazitel/` in Android Studio or run the checked-in wrapper
-from that directory:
+Use JDK 17, Android SDK Platform 35 and Android SDK Build Tools 34.0.0. Open
+`android-pazitel/` in Android Studio or run the checked-in wrapper from that
+directory:
 
 ```powershell
 .\gradlew.bat :app:assembleDebug :app:lintDebug
@@ -21,41 +15,34 @@ from that directory:
 
 On macOS or Linux, call `./gradlew` with the same tasks. The wrapper downloads and
 verifies the pinned Gradle 8.10.2 distribution. The debug APK is written to
-`app/build/outputs/apk/debug/app-debug.apk` after a successful build.
+`app/build/outputs/apk/debug/app-debug.apk`. Both tasks passed on Windows. The
+checks below still need real phones.
 
-## What's actually built (and what to test, in this order)
+## Real-phone checks
 
-| #     | File(s)                                                                             | What it does                                                                                                                                                                                    | How to check it on a real phone                                                                                                                                                                                                                     |
-| ----- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PZ-05 | `SetupActivity.kt`, `AndroidManifest.xml`, `activity_setup.xml`                     | Asks for the 3 runtime permissions (phone state, call log, contacts) + the separate "draw over other apps" permission                                                                           | Install the app, tap through both permission buttons, confirm Android's own settings screen shows them granted                                                                                                                                      |
-| PZ-06 | `ScamlyApi.kt` (`redeemPairingCode`), `Prefs.kt`                                    | Reuses the EXISTING pairing flow: get a real 6-digit code from the family dashboard on the live site, type it in, it calls `POST /api/pairing/redeem` exactly like the web `/svarzhi` page does | A real pairing code from `https://scamly-ag777.vercel.app` should pair successfully and show the protected person's name                                                                                                                            |
-| PZ-07 | `CallStateReceiver.kt`, `RingClassifier.kt`                                         | Listens for the phone ringing; classifies Silent / Hidden / Unknown locally, then asks the server whether it's "Reported"                                                                       | Call the test phone from: (a) a saved contact → nothing should happen; (b) an unsaved number → amber banner; (c) a number with caller ID withheld (most carriers let you dial `#31#<number>` to hide yours for one call) → red "Скрит номер" banner |
-| PZ-08 | `BannerOverlay.kt`, `strings.xml`                                                   | The banner itself, in the three colours, with the same pre-warning line on every one                                                                                                            | Visible while ringing; disappears the moment the call is answered or missed                                                                                                                                                                         |
-| PZ-09 | `ScamlyApi.kt` (`sendRingAlert`), wired at the end of `CallStateReceiver.onReceive` | Tells the family — **but only once the backend branch (`feature/pazitel-backend`) is merged**, since Vercel does not deploy feature branches                                                    | On a second phone, signed in as a family member of the same protected person, a push notification should arrive during the test call                                                                                                                |
+Use a disposable protected person with a family account that already receives
+web push notifications.
 
-## Known simplifications, written down on purpose (not secrets, not oversights)
+| Task  | Check                                                                                                                                                                                                                                                                      |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PZ-05 | Install the APK and grant phone state, call log, contacts and overlay access from the setup screen.                                                                                                                                                                        |
+| PZ-06 | Generate a fresh six-digit code in the live family dashboard. Redeem it in the Android app and confirm that the protected person's name appears. Close and reopen the app to check that the pairing survived.                                                              |
+| PZ-07 | Test from a saved contact, a withheld number and an unsaved number. The saved contact should produce no warning or push. Withheld and unsaved calls should show their respective warnings only once. Use a number with an approved test report to check the reported tier. |
+| PZ-08 | Confirm that answering or ending the call removes the warning. Tap the warning during another ring and confirm that it opens the Scamly check page. Pair the web app with a separate fresh code before testing this link.                                                  |
+| PZ-09 | Check that the signed-in family phone receives the ring alert. Verify that a second unknown ring within ten minutes produces no second family alert and that the local warning still appears.                                                                              |
 
-- **No encryption of the stored session.** `Prefs.kt` uses plain
-  `SharedPreferences`, not `EncryptedSharedPreferences`. It holds exactly the kind
-  of session the web app already keeps in an HttpOnly cookie on the same phone, so
-  it is not a new category of risk, but it should be upgraded before a real
-  (non-demo) install.
-- **No third-party HTTP library.** `ScamlyApi.kt` is built on the JDK's own
-  `HttpURLConnection` + `CookieManager`, specifically so there is nothing extra for
-  Gradle to resolve and no new licence to add to `THIRD_PARTY_LICENSES.md`. If this
-  ever grows past three or four simple JSON calls, switching to OkHttp/Retrofit is
-  reasonable — just update that file too.
-- **One background thread per ring**, not WorkManager or coroutines. Simplest
-  thing that works for "make one or two quick network calls when a call rings."
-- **The base URL is hard-coded** in `ScamlyApi.kt` (`BASE_URL`) to the live
-  Vercel URL. Change it to `http://<your computer's LAN IP>:3000` while testing
-  against a local `npm run dev`, on the same Wi-Fi as the phone.
+## Implementation notes
 
-## If something doesn't compile
-
-That's expected for a first pass written without a compiler. Fix it directly in
-Android Studio — it will usually tell you exactly which line and why. If a fix
-changes the _design_ described in `docs/BUILD_PLAN.md` section 5c (for example,
-the exact tier names, the endpoint shapes, or the rate-limit rule), update that
-doc in the same spirit the rest of this project does: the doc and the code should
-never disagree about what the app actually does.
+- The app uses the live HTTPS backend on `main`. The native HTTP session and the
+  browser's installed web app session belong to separate clients, so pair them
+  separately.
+- The app restores its stored session once per process and saves cookie changes
+  from each response. The prototype uses private, unencrypted SharedPreferences
+  for the session.
+- The banner is local. For an unknown caller, the lookup uses 1.5-second connect
+  and read timeouts. The ring alert uses 2.5 seconds for each. The Android receiver
+  displays the initial banner before either request and keeps it if the network
+  call fails.
+- Android can deliver two phone-state broadcasts for the same ring. The receiver
+  uses the copy carrying the caller-number field, which may be empty for a
+  withheld number. A late report lookup only upgrades the same visible ring.

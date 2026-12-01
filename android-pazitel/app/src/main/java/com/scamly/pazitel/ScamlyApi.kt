@@ -35,6 +35,9 @@ object ScamlyApi {
 
     // CHANGE THIS to the real deployed site before a real demo. The live site today:
     private const val BASE_URL = "https://scamly-ag777.vercel.app"
+    private const val PAIRING_TIMEOUT_MS = 10_000
+    private const val LOOKUP_TIMEOUT_MS = 1_500
+    private const val ALERT_TIMEOUT_MS = 2_500
 
     private val cookieManager = CookieManager(null, CookiePolicy.ACCEPT_ALL)
     private var sessionPrefs: Prefs? = null
@@ -55,14 +58,14 @@ object ScamlyApi {
     @Throws(ApiException::class)
     fun redeemPairingCode(code: String): JSONObject {
         val body = JSONObject().put("code", code)
-        return postJson("/api/pairing/redeem", body)
+        return postJson("/api/pairing/redeem", body, PAIRING_TIMEOUT_MS)
     }
 
     /** POST /api/pazitel/lookup-number { phone } -> { reportCount }. */
     @Throws(ApiException::class)
     fun lookupNumber(phone: String): Int {
         val body = JSONObject().put("phone", phone)
-        return postJson("/api/pazitel/lookup-number", body).getInt("reportCount")
+        return postJson("/api/pazitel/lookup-number", body, LOOKUP_TIMEOUT_MS).getInt("reportCount")
     }
 
     /**
@@ -76,17 +79,17 @@ object ScamlyApi {
         if (reportCount != null) {
             body.put("reportCount", reportCount)
         }
-        return postJson("/api/pazitel/ring-alert", body).getBoolean("sent")
+        return postJson("/api/pazitel/ring-alert", body, ALERT_TIMEOUT_MS).getBoolean("sent")
     }
 
     @Throws(ApiException::class)
-    private fun postJson(path: String, body: JSONObject): JSONObject {
+    private fun postJson(path: String, body: JSONObject, timeoutMs: Int): JSONObject {
         val url = URL(BASE_URL + path)
         val connection = url.openConnection() as HttpsURLConnection
         connection.requestMethod = "POST"
         connection.doOutput = true
-        connection.connectTimeout = 10_000
-        connection.readTimeout = 10_000
+        connection.connectTimeout = timeoutMs
+        connection.readTimeout = timeoutMs
         connection.setRequestProperty("Content-Type", "application/json")
         connection.setRequestProperty("Accept", "application/json")
 

@@ -34,6 +34,8 @@
 
 **1 December, PZ-06.** Restoring the paired-device cookies once avoids overwriting a refreshed session with older cookies from disk. Saving the current store after responses preserves session rotation across launches.
 
+**1 December, PZ-09.** Short lookup and alert timeouts help the Android receiver finish while it can still handle the incoming-call broadcast. Pairing runs from the setup screen and keeps a longer timeout.
+
 This file answers the jury question **"why this and not something else?"** for every technology, library, service, tool and important design choice in Scamly. It's written for us (Alex and Roberta) so we can defend each choice in our own words. Each entry is honest: it says what we gain **and what we lose**.
 
 Our constraints, which most answers come back to:
