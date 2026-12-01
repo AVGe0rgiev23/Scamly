@@ -6,6 +6,8 @@ The [competition documentation draft](competition/Scamly.docx) describes the app
 
 The [defense slides](competition/scamly-defense-bg.pptx) show the scam scenario, live demo flow, architecture, engine, safeguards, team work and the Пазител prototype. The speaker notes provide the team's rehearsal cues.
 
+Пазител builds as a separate Android app under `android-pazitel/`. Use JDK 17, Android Platform 35 and the checked-in Gradle wrapper to build the debug APK. The setup screen requests the calling, contact and overlay permissions on the device.
+
 > **How to use this file**
 >
 > - This file explains **what works, how it works and why it works like that**, for every part of Scamly that exists in the code today. It is for us (Alex and Roberta), for the documentation and for the oral defense.

@@ -7,29 +7,21 @@ the way you would treat a first draft from a teammate who had to work blind: lik
 mostly right, but not to be trusted until it builds and runs once.
 
 Full design and the "why" behind every decision: `docs/BUILD_PLAN.md` section 5c
-and `docs/pazitel-split.md` (both on branch `feature/pazitel-backend`, or on
-`main` once that branch is merged).
+and `docs/pazitel-split.md`.
 
 ## Your very first step
 
-Open this folder (`android-pazitel/`) as a project in Android Studio and build it.
-**Do not write any new feature code before this succeeds once.** Likely first
-problems, roughly in order of likelihood:
+Build the project with JDK 17, Android SDK Platform 35 and Android SDK Build Tools
+34.0.0. Open `android-pazitel/` in Android Studio or run the checked-in wrapper
+from that directory:
 
-1. **Gradle/AGP/Kotlin version mismatch.** `build.gradle.kts` (root) pins AGP
-   8.7.2 and Kotlin 2.0.21; `gradle/wrapper/gradle-wrapper.properties` pins Gradle
-   8.10.2. If your Android Studio is older or newer, it will usually offer to fix
-   the versions for you — accept that, don't fight it.
-2. **The `gradle-wrapper.jar` binary is missing** (a text file like this repo can't
-   usefully hold a binary). Android Studio normally regenerates it the first time
-   you open the project and it asks to sync; if not, run `gradle wrapper` once
-   with any local Gradle install, or just use Android Studio's own bundled Gradle.
-3. **Manifest/receiver warnings.** `CallStateReceiver` is registered in the
-   manifest for `android.intent.action.PHONE_STATE`. This is one of the actions
-   Android 8+ still allows a manifest (implicit) receiver for, but **verify this
-   on your target API level** — if the receiver silently never fires on a real
-   phone, re-register it at runtime instead (`registerReceiver()` in
-   `SetupActivity.onCreate()`), which always works regardless of OS version.
+```powershell
+.\gradlew.bat :app:assembleDebug :app:lintDebug
+```
+
+On macOS or Linux, call `./gradlew` with the same tasks. The wrapper downloads and
+verifies the pinned Gradle 8.10.2 distribution. The debug APK is written to
+`app/build/outputs/apk/debug/app-debug.apk` after a successful build.
 
 ## What's actually built (and what to test, in this order)
 

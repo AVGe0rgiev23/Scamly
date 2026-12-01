@@ -279,7 +279,7 @@ Not built before the defense; shown in the slides as the next big step (W5-03: "
 | PZ-02 | `POST /api/pazitel/ring-alert`: push the family, rate-limited only for the "unknown" tier | Alex | `feature/pazitel-backend` | 🔄 |
 | PZ-03 | Reuse the existing paired-device session (no new auth system) | Alex | `feature/pazitel-backend` | ⬜ |
 | PZ-04 | Docs for the backend half (`HOW_IT_WORKS.md`, `WHY_WE_CHOSE.md`, `security.md`) | Alex | `feature/pazitel-backend` | ⬜ |
-| PZ-05 | New Android project; the 3 permissions; a setup screen | Roberta | `feature/pazitel-android` | ⬜ |
+| PZ-05 | New Android project; the 3 permissions; a setup screen | Roberta | `main` | 🔄 Debug APK assembled with the checked-in Gradle wrapper. Installation and permissions on a physical Android phone remain open. |
 | PZ-06 | Sign in by reusing `/api/pairing/redeem` | Roberta | `feature/pazitel-android` | ⬜ |
 | PZ-07 | The call-state listener; classify Silent / Hidden / Reported / Unknown | Roberta | `feature/pazitel-android` | ⬜ |
 | PZ-08 | The three-tier banner with the pre-warning line; tap opens the PWA | Roberta | `feature/pazitel-android` | ⬜ |
