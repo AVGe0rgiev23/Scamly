@@ -51,6 +51,17 @@ export const RATE_LIMITS = {
   // many IPs can't flood the moderators' queue.
   reportPerIp: { name: "report:ip", maxHits: 3, windowSeconds: ONE_HOUR },
   reportGlobal: { name: "report:global", maxHits: 100, windowSeconds: ONE_HOUR },
+  // „Scamly Пазител“ (IDEAS.md #22, BUILD_PLAN 5c): a real phone can ring many times
+  // a day, so this is generous — it only stops abuse, not normal use.
+  pazitelLookupPerDevice: { name: "pazitel-lookup:device", maxHits: 60, windowSeconds: ONE_HOUR },
+  // Only the "Unknown" tier is throttled (at most once per protected person every
+  // 10 min), so an ordinary unknown caller (a courier, a doctor's office) does not
+  // spam the family. "Hidden" and "Reported" are rare enough to never be limited.
+  pazitelRingUnknownPerPerson: {
+    name: "pazitel-ring-unknown:person",
+    maxHits: 1,
+    windowSeconds: 10 * 60,
+  },
 } satisfies Record<string, RateLimitRule>;
 
 // The one thing the limiter needs from the outside world: "count one hit for this

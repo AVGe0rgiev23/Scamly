@@ -262,8 +262,24 @@ Not built before the defense; shown in the slides as the next big step (W5-03: "
 
 | ID | Task | Owner | Status |
 |---|---|---|---|
-| F-01 | **„Scamly Пазител“: the ringing prompt** (`IDEAS.md` #22, replaces „Scamly Слух“ on 26 Nov). A small Android companion app (call-screening role) shows „Непознат номер — ако каже, че е близък, натиснете тук“ over the ringing screen for numbers not in the contacts; one tap opens „Провери истинския“ on „Казва, че е…“. Reported numbers get a warning label; after a long unknown call the family gets a quiet note (time and length only). Never the audio. iPhone: labels for reported numbers only (paid Apple account, D11). Then: „Scamly Слух“ (F-02, #21), „Семеен кръг“ (#40), „Номерът ми се сменя само в Scamly“ (#43), faces (#2), family drill (#1). | Alex + Roberta | ⬜ after the tournament |
-| F-02 | **„Scamly Слух“: Scamly hears the claim, not the voice** (`IDEAS.md` #21, restored 26 Nov). With consent, on speaker: speech-to-text + our engine every few seconds; when it hears "someone close + money" it starts „Провери истинския“ by itself and shows the signs live; red „Затворете телефона!“ at danger level; summary after the call. Never judges the voice. Needs a legal check (GDPR, the caller is told), paid speech APIs (D11), a usability test. | Alex + Roberta | ⬜ after the tournament, after F-01 |
+| F-01 | **„Scamly Пазител“: the ringing-call guardian** (`IDEAS.md` #22, merged with #45 on 1 Dec). One Android app, one call-state listener (Viber/Truecaller style, not the exclusive call-screening role). Classifies each ring into Silent / Unknown / Reported / Hidden and fires two effects from the same classification: a banner on her screen with a pre-warning line (HR6 shown early), and — for Reported and Hidden always, for Unknown rate-limited — a silent push to the family, reusing the existing „Провери истинския“ alert pipeline, no tap needed from her. Full design: `BUILD_PLAN.md` section 5c. | Alex + Roberta | ⬜ after the tournament |
+| F-01 | **„Scamly Пазител“: the ringing-call guardian** (`IDEAS.md` #22, merged with #45 on 1 Dec). One Android app, one call-state listener (Viber/Truecaller style, not the exclusive call-screening role). Classifies each ring into Silent / Unknown / Reported / Hidden and fires two effects from the same classification: a banner on her screen with a pre-warning line (HR6 shown early), and — for Reported and Hidden always, for Unknown rate-limited — a silent push to the family, reusing the existing „Провери истинския“ alert pipeline, no tap needed from her. Full design: `BUILD_PLAN.md` section 5c. | Alex + Roberta | ⬜ after the tournament |
+
+**Started 1 Dec, on two branches in parallel** (D36): `feature/pazitel-backend` (Alex) and `feature/pazitel-android` (Roberta + Codex). Full split, with "done when" for each task: `docs/pazitel-split.md`.
+
+| ID | Task | Owner | Branch | Status |
+|---|---|---|---|---|
+| PZ-01 | `POST /api/pazitel/lookup-number`: hash a number, count approved reports with that hash | Alex | `feature/pazitel-backend` | 🔄 |
+| PZ-02 | `POST /api/pazitel/ring-alert`: push the family, rate-limited only for the "unknown" tier | Alex | `feature/pazitel-backend` | 🔄 |
+| PZ-03 | Reuse the existing paired-device session (no new auth system) | Alex | `feature/pazitel-backend` | ⬜ |
+| PZ-04 | Docs for the backend half (`HOW_IT_WORKS.md`, `WHY_WE_CHOSE.md`, `security.md`) | Alex | `feature/pazitel-backend` | ⬜ |
+| PZ-05 | New Android project; the 3 permissions; a setup screen | Roberta | `feature/pazitel-android` | ⬜ |
+| PZ-06 | Sign in by reusing `/api/pairing/redeem` | Roberta | `feature/pazitel-android` | ⬜ |
+| PZ-07 | The call-state listener; classify Silent / Hidden / Reported / Unknown | Roberta | `feature/pazitel-android` | ⬜ |
+| PZ-08 | The three-tier banner with the pre-warning line; tap opens the PWA | Roberta | `feature/pazitel-android` | ⬜ |
+| PZ-09 | Call the ring-alert endpoint right after classifying | Roberta | `feature/pazitel-android` | ⬜ |
+
+| F-02 | **„Scamly Слух“: Scamly hears the claim, not the voice** (`IDEAS.md` #21, restored 26 Nov). With consent, on speaker: speech-to-text + our engine every few seconds; when it hears "someone close + money" it starts „Провери истинския“ by itself and shows the signs live; red „Затворете телефона!“ at danger level; summary after the call. Never judges the voice. Needs a legal check (GDPR, the caller is told), paid speech APIs (D11), a usability test. | Alex + Roberta | ⬜ after the tournament, after F-01 | **Parked 1 Dec: removed from the active future-work plan, kept only as an idea for much later — no dependency on F-01.**
 
 ### Ideas accepted from `IDEAS.md`
 

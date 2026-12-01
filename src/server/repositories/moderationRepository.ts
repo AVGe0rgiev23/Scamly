@@ -92,6 +92,28 @@ export async function countReportsWithHash(client: DbClient, hash: string): Prom
   return count ?? 0;
 }
 
+// How many APPROVED reports carry this caller-number hash — used by the ringing-call
+// guardian (IDEAS.md #22, BUILD_PLAN 5c) to show "reported N times" to a protected
+// phone, never to a moderator. Must be called with the ADMIN client (service role):
+// RLS lets only moderators select from `reports` (migration …000004), and a
+// protected phone is neither logged in as one nor should be treated as one. Unlike
+// countReportsWithHash() above (any status, for the moderation queue), this counts
+// approved reports only, so an unreviewed or rejected report never scares anyone.
+export async function countApprovedReportsWithHash(
+  client: DbClient,
+  hash: string,
+): Promise<number> {
+  const { count, error } = await client
+    .from("reports")
+    .select("id", { count: "exact", head: true })
+    .eq("caller_number_hash", hash)
+    .eq("status", "approved");
+  if (error) {
+    throw new Error(`countApprovedReportsWithHash failed: ${error.message}`);
+  }
+  return count ?? 0;
+}
+
 // The moderator's decision.
 export type ReviewChange = {
   status: "approved" | "rejected";
