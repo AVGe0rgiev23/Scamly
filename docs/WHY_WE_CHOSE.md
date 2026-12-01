@@ -22,6 +22,8 @@
 
 **1 December, P-12.** The Playwright round-trip test starts the demo CLI only against loopback so CI can exercise the real setup and cleanup with its disposable database. The regular CLI environment guard still protects accidental runs in CI.
 
+**1 December, W5-02.** A one-page A4 leaflet gives families the call-check steps in Bulgarian and includes both a readable address and a scannable link to the app.
+
 This file answers the jury question **"why this and not something else?"** for every technology, library, service, tool and important design choice in Scamly. It's written for us (Alex and Roberta) so we can defend each choice in our own words. Each entry is honest: it says what we gain **and what we lose**.
 
 Our constraints, which most answers come back to:
