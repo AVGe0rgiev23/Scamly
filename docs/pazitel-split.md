@@ -2,12 +2,9 @@
 
 One feature, two branches, so you can both work on it at the same time without blocking each other. Full technical design: `BUILD_PLAN.md` section 5c. Idea reference: `IDEAS.md` #22.
 
-**Branches (both already pushed to GitHub, pointing at `main`):**
+**Update, 1 Dec: both branches are merged into `main`.** Everything below is now on `main`; Roberta just needs `git pull origin main`. The branches (`feature/pazitel-backend`, `feature/pazitel-android`) still exist on GitHub if either of you wants to look back at the original, separate history, but there is no more need to work on them.
 
-- `feature/pazitel-backend` — Alex. The web side: two small API endpoints.
-- `feature/pazitel-android` — Roberta. The native Android app.
-
-Roberta: `git fetch origin && git checkout feature/pazitel-android` gets you started right now, on her own computer, with Codex.
+**Important — PZ-05 through PZ-09 are an *unverified* starting skeleton.** Alex's Claude Code session wrote the whole Android app (`android-pazitel/`) by hand, with no Android SDK or Gradle available to actually build or run it. It is a careful first draft, not tested code — unlike the backend (PZ-01…PZ-04), which really was built and tested before being merged. **Roberta's very first step is opening `android-pazitel/` in Android Studio and getting it to build**, before writing anything new. Exactly what to check, in what order: `android-pazitel/README-ANDROID.md`.
 
 ---
 
@@ -52,7 +49,7 @@ A new, separate Android Studio project — it doesn't touch any of the existing 
 
 ## The one thing you need to coordinate on
 
-Vercel only auto-deploys pushes to `main`, not feature branches. So until the backend branch is merged, Roberta can't test PZ-09 against the live site — only against a Next.js dev server running on Alex's own computer, on the same Wi-Fi as her phone. Simplest plan: finish PZ-01/PZ-02 first (it's the smaller half), merge that branch into `main`, then Roberta tests PZ-09 for real.
+~~Vercel only auto-deploys pushes to `main`, not feature branches...~~ **No longer an issue: both branches are merged, so the live site already has PZ-01/PZ-02. PZ-09 can be tested against the real, live backend as soon as the Android app builds.**
 
 ## When both branches are ready
 Tell me and I'll run the full checks on each, then merge — same as every other merge so far, nothing pushed to `main` without you saying so.

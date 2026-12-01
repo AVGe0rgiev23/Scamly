@@ -275,10 +275,10 @@ Not built before the defense; shown in the slides as the next big step (W5-03: "
 
 | ID | Task | Owner | Branch | Status |
 |---|---|---|---|---|
-| PZ-01 | `POST /api/pazitel/lookup-number`: hash a number, count approved reports with that hash | Alex | `feature/pazitel-backend` | 🔄 |
-| PZ-02 | `POST /api/pazitel/ring-alert`: push the family, rate-limited only for the "unknown" tier | Alex | `feature/pazitel-backend` | 🔄 |
-| PZ-03 | Reuse the existing paired-device session (no new auth system) | Alex | `feature/pazitel-backend` | ⬜ |
-| PZ-04 | Docs for the backend half (`HOW_IT_WORKS.md`, `WHY_WE_CHOSE.md`, `security.md`) | Alex | `feature/pazitel-backend` | ⬜ |
+| PZ-01 | `POST /api/pazitel/lookup-number`: hash a number, count approved reports with that hash | Alex | `main` | ✅ 1 Dec, merged |
+| PZ-02 | `POST /api/pazitel/ring-alert`: push the family, rate-limited only for the "unknown" tier | Alex | `main` | ✅ 1 Dec, merged |
+| PZ-03 | Reuse the existing paired-device session (no new auth system) | Alex | `main` | ✅ 1 Dec, merged |
+| PZ-04 | Docs for the backend half (`HOW_IT_WORKS.md`, `WHY_WE_CHOSE.md`, `security.md`) | Alex | `main` | ✅ 1 Dec, merged |
 | PZ-05 | New Android project; the 3 permissions; a setup screen | Roberta | `main` | 🔄 Debug APK assembled with the checked-in Gradle wrapper. Installation and permissions on a physical Android phone remain open. |
 | PZ-06 | Sign in by reusing `/api/pairing/redeem` | Roberta | `main` | 🔄 Android build verified. The app persists session updates and restores the cookies on cold start. Pairing and session continuity on a real phone remain open. |
 | PZ-07 | The call-state listener; classify Silent / Hidden / Reported / Unknown | Roberta | `main` | 🔄 Debug build and lint passed. The listener filters duplicate broadcasts and keeps saved contacts silent. Live calls on Android remain open. |
