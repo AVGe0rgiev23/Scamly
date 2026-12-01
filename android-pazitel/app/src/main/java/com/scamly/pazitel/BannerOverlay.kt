@@ -1,3 +1,4 @@
+// Draws and removes the current ring warning on the Android main thread.
 package com.scamly.pazitel
 
 import android.content.Context
@@ -41,12 +42,18 @@ object BannerOverlay {
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
             overlayType,
-            WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
             android.graphics.PixelFormat.TRANSLUCENT,
         )
         params.gravity = Gravity.TOP
         windowManager.addView(layout, params)
         view = layout
+    }
+
+    fun upgradeVisible(context: Context, reportCount: Int?) {
+        if (view != null) {
+            show(context, Tier.REPORTED, reportCount)
+        }
     }
 
     fun dismiss(context: Context) {

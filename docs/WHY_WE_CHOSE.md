@@ -30,6 +30,8 @@
 
 **1 December, PZ-05.** The checked-in Gradle wrapper fixes the Gradle version and validates the distribution checksum so Android Studio and command-line builds use the same release.
 
+**1 December, PZ-07 and PZ-08.** Using the Android broadcast that carries the incoming-number field lets the listener identify saved contacts and avoids treating the companion broadcast as a hidden call. Limiting report upgrades to the active ring keeps stale results from reopening a dismissed banner.
+
 This file answers the jury question **"why this and not something else?"** for every technology, library, service, tool and important design choice in Scamly. It's written for us (Alex and Roberta) so we can defend each choice in our own words. Each entry is honest: it says what we gain **and what we lose**.
 
 Our constraints, which most answers come back to:

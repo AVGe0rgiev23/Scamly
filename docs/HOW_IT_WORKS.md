@@ -8,6 +8,8 @@ The [defense slides](competition/scamly-defense-bg.pptx) show the scam scenario,
 
 Пазител builds as a separate Android app under `android-pazitel/`. Use JDK 17, Android Platform 35 and the checked-in Gradle wrapper to build the debug APK. The setup screen requests the calling, contact and overlay permissions on the device.
 
+The Android call receiver uses the ringing broadcast carrying the incoming-number field. It ignores duplicates, leaves saved contacts silent and displays the local warning immediately. A later report lookup can upgrade the visible warning on the UI thread while that same call is still ringing.
+
 > **How to use this file**
 >
 > - This file explains **what works, how it works and why it works like that**, for every part of Scamly that exists in the code today. It is for us (Alex and Roberta), for the documentation and for the oral defense.
