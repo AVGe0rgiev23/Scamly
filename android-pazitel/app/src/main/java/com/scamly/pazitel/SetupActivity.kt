@@ -1,3 +1,4 @@
+// Guides a family member through permissions and paired-device sign-in.
 package com.scamly.pazitel
 
 import android.content.Intent
@@ -69,7 +70,7 @@ class SetupActivity : AppCompatActivity() {
             // Codex add more network calls later, switch to a coroutine instead.
             thread {
                 try {
-                    val result = ScamlyApi.redeemPairingCode(code, prefs)
+                    val result = ScamlyApi.redeemPairingCode(code)
                     val name = result.optString("displayName", "")
                     prefs.isPaired = true
                     prefs.protectedPersonName = name

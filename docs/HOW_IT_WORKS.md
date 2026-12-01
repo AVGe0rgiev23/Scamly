@@ -10,6 +10,8 @@ The [defense slides](competition/scamly-defense-bg.pptx) show the scam scenario,
 
 The Android call receiver uses the ringing broadcast carrying the incoming-number field. It ignores duplicates, leaves saved contacts silent and displays the local warning immediately. A later report lookup can upgrade the visible warning on the UI thread while that same call is still ringing.
 
+Пазител reuses the web app's pairing endpoint. Its HTTP client restores the device cookies once per process and saves the cookie store after API responses so Supabase session rotation survives a restart.
+
 > **How to use this file**
 >
 > - This file explains **what works, how it works and why it works like that**, for every part of Scamly that exists in the code today. It is for us (Alex and Roberta), for the documentation and for the oral defense.

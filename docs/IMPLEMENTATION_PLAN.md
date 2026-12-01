@@ -280,7 +280,7 @@ Not built before the defense; shown in the slides as the next big step (W5-03: "
 | PZ-03 | Reuse the existing paired-device session (no new auth system) | Alex | `feature/pazitel-backend` | ⬜ |
 | PZ-04 | Docs for the backend half (`HOW_IT_WORKS.md`, `WHY_WE_CHOSE.md`, `security.md`) | Alex | `feature/pazitel-backend` | ⬜ |
 | PZ-05 | New Android project; the 3 permissions; a setup screen | Roberta | `main` | 🔄 Debug APK assembled with the checked-in Gradle wrapper. Installation and permissions on a physical Android phone remain open. |
-| PZ-06 | Sign in by reusing `/api/pairing/redeem` | Roberta | `feature/pazitel-android` | ⬜ |
+| PZ-06 | Sign in by reusing `/api/pairing/redeem` | Roberta | `main` | 🔄 Android build verified. The app persists session updates and restores the cookies on cold start. Pairing and session continuity on a real phone remain open. |
 | PZ-07 | The call-state listener; classify Silent / Hidden / Reported / Unknown | Roberta | `main` | 🔄 Debug build and lint passed. The listener filters duplicate broadcasts and keeps saved contacts silent. Live calls on Android remain open. |
 | PZ-08 | The three-tier banner with the pre-warning line; tap opens the PWA | Roberta | `main` | 🔄 Debug build and lint passed. The banner upgrades only while the same call is ringing. Overlay permission, tap behavior and lock-screen visibility require a real phone. |
 | PZ-09 | Call the ring-alert endpoint right after classifying | Roberta | `feature/pazitel-android` | ⬜ |

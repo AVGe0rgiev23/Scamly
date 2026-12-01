@@ -1,3 +1,4 @@
+// Makes the companion app's authenticated requests to the Scamly API.
 package com.scamly.pazitel
 
 import org.json.JSONObject
@@ -36,11 +37,15 @@ object ScamlyApi {
     private const val BASE_URL = "https://scamly-ag777.vercel.app"
 
     private val cookieManager = CookieManager(null, CookiePolicy.ACCEPT_ALL)
+    private var sessionPrefs: Prefs? = null
 
-    /** Call once, e.g. from the Application class or SetupActivity.onCreate(). */
+    /** Restore the saved session once per process, from setup or a cold-start ring. */
+    @Synchronized
     fun install(prefs: Prefs) {
-        java.net.CookieHandler.setDefault(cookieManager)
+        if (sessionPrefs != null) return
         prefs.loadCookiesInto(cookieManager)
+        java.net.CookieHandler.setDefault(cookieManager)
+        sessionPrefs = prefs
     }
 
     class ApiException(val statusCode: Int, val code: String, val messageBg: String) :
@@ -48,11 +53,9 @@ object ScamlyApi {
 
     /** POST /api/pairing/redeem { code } -> stores the resulting session cookies. */
     @Throws(ApiException::class)
-    fun redeemPairingCode(code: String, prefs: Prefs): JSONObject {
+    fun redeemPairingCode(code: String): JSONObject {
         val body = JSONObject().put("code", code)
-        val result = postJson("/api/pairing/redeem", body)
-        prefs.saveCookiesFrom(cookieManager)
-        return result
+        return postJson("/api/pairing/redeem", body)
     }
 
     /** POST /api/pazitel/lookup-number { phone } -> { reportCount }. */
@@ -87,21 +90,34 @@ object ScamlyApi {
         connection.setRequestProperty("Content-Type", "application/json")
         connection.setRequestProperty("Accept", "application/json")
 
-        OutputStreamWriter(connection.outputStream, Charsets.UTF_8).use { it.write(body.toString()) }
+        try {
+            OutputStreamWriter(connection.outputStream, Charsets.UTF_8).use { it.write(body.toString()) }
 
-        val status = connection.responseCode
-        val stream = if (status in 200..299) connection.inputStream else connection.errorStream
-        val text = BufferedReader(InputStreamReader(stream, Charsets.UTF_8)).use { it.readText() }
-        val json = if (text.isBlank()) JSONObject() else JSONObject(text)
+            val status = connection.responseCode
+            // Supabase may rotate the session on any authenticated response.
+            persistCookies()
+            val stream = if (status in 200..299) connection.inputStream else connection.errorStream
+            val text = stream?.let {
+                BufferedReader(InputStreamReader(it, Charsets.UTF_8)).use { reader -> reader.readText() }
+            }.orEmpty()
+            val json = if (text.isBlank()) JSONObject() else JSONObject(text)
 
-        if (status !in 200..299) {
-            val error = json.optJSONObject("error")
-            throw ApiException(
-                status,
-                error?.optString("code") ?: "unknown",
-                error?.optString("messageBg") ?: "Нещо се обърка.",
-            )
+            if (status !in 200..299) {
+                val error = json.optJSONObject("error")
+                throw ApiException(
+                    status,
+                    error?.optString("code") ?: "unknown",
+                    error?.optString("messageBg") ?: "Нещо се обърка.",
+                )
+            }
+            return json
+        } finally {
+            connection.disconnect()
         }
-        return json
+    }
+
+    @Synchronized
+    private fun persistCookies() {
+        sessionPrefs?.saveCookiesFrom(cookieManager)
     }
 }

@@ -32,6 +32,8 @@
 
 **1 December, PZ-07 and PZ-08.** Using the Android broadcast that carries the incoming-number field lets the listener identify saved contacts and avoids treating the companion broadcast as a hidden call. Limiting report upgrades to the active ring keeps stale results from reopening a dismissed banner.
 
+**1 December, PZ-06.** Restoring the paired-device cookies once avoids overwriting a refreshed session with older cookies from disk. Saving the current store after responses preserves session rotation across launches.
+
 This file answers the jury question **"why this and not something else?"** for every technology, library, service, tool and important design choice in Scamly. It's written for us (Alex and Roberta) so we can defend each choice in our own words. Each entry is honest: it says what we gain **and what we lose**.
 
 Our constraints, which most answers come back to:
