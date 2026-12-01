@@ -2407,6 +2407,28 @@ The older person will use a cheap Android phone, so every screen must be tested 
 
 CI job *roundtrip* (W2-11): the two-browser flow on a real local Supabase, green 3 times in a row on 12 Nov (20 s with a fresh build, 5 s afterwards). CI job *e2e*: 78 tests × 2 screens = 156 runs, all passing locally on 6 Nov (W2-03/04 added 8, W2-05 7, W2-10 4, W2-14 13, W2-09 7). The report is uploaded as the artifact `playwright-report`.
 
+### 4.3a Accessibility checks (axe, W4-03)
+
+#### What it does
+
+Automatically checks every public page and one screen per role against WCAG 2.1 level A and AA, the same bar our Lighthouse accessibility scores (section 8, `docs/evidence/lighthouse-2026-11-12.md`) are built on.
+
+#### How it works
+
+- `tests/e2e/accessibility.spec.ts`, built on `@axe-core/playwright` (MIT, `THIRD_PARTY_LICENSES.md`).
+- 12 guest pages, visited directly, no login needed: `/`, `/kak-raboti`, `/karta`, `/karta-za-hladilnik`, `/signal`, `/vhod`, `/registratsia`, `/svarzhi`, `/poveritelnost`, `/offline`, `/403`, and a made-up path for the 404 page.
+- One screen per role, using the same `/dev/*` previews and `page.route()` fakes the other role-specific specs already use (section 4.3): `/dev/protected`, `/dev/family` (people list), `/dev/family/alerts`, `/dev/moderator/reports` (the queue), `/dev/admin` (the users tab — `AdminHub.tsx` only loads the open tab, so the other two tabs are plain screens built from the same primitives and are not scanned separately).
+- Each test asks axe for violations of the `wcag2a`, `wcag2aa` and `wcag21aa` rule sets and fails with a readable list (`rule (N×): what it means`) if there are any.
+- Runs on both Playwright projects (desktop and the Pixel 5 phone size), like every other e2e test.
+
+#### Why it works like that
+
+Lighthouse (W4-04) only ever checked 3 pages by hand, once, on 12 Nov, before the whole redesign. This runs on **every push**, on every page a guest can reach plus one screen per role, so a future change that breaks a label or a contrast ratio is caught automatically instead of waiting for the next manual Lighthouse run.
+
+#### How we know it works
+
+27 Nov → 1 Dec redesign done; axe added 1 Dec: 17 pages/screens × 2 screen sizes = 34 checks, **0 violations**. Part of the normal `npm run e2e` run (333 tests total, 1 skipped, after this addition).
+
 ### 4.4 CI (GitHub Actions)
 
 #### What it does
@@ -3351,3 +3373,4 @@ The homepage leads to the protected check route. An unpaired phone is redirected
 - 2026-11-26 · new section 3.50: the main story in every text (P-04, Alex, D34): neutral „близък“ wording in `bg.ts`, demo family Мария / Иван / Ана (samples and seed), fake-relative education card first (UI sort), fridge card rewritten + phone sticker on a second printed page (#24), help steps for „Провери истинския“, OG image and alt text with the hook, README.
 - 2026-11-27 · Phase 6 (Alex): new sections 3.51 juror demo kit (P-12), 3.52 time-to-answer SQL (P-09), 3.53 „Изпратете анонимно на картата“ from the red screens (P-11), 3.54 the person page's two tabs (P-10); status table rows; 3.32 notes on the tabs
 - 2026-11-27 · release check (Alex, phase 7): status table brought up to date (test counts, design system, seed, health, e-mail and voice off by default, security, help pages); 3.7.5 help pictures for protected + family; unused `HaloMark` and six unused `bg` keys removed
+- 2026-12-01 · W4-03 (Alex): automated accessibility checks added, new section 4.3a; `@axe-core/playwright` scans 12 guest pages and one screen per role (17 × 2 screen sizes = 34 checks), 0 violations

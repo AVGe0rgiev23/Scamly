@@ -2314,6 +2314,21 @@ The whole section is history: the AI layer was **dropped by D35 (21 Nov)** and n
 
 ## 8. Testing and quality
 
+### Automated accessibility checks with axe, instead of only Lighthouse by hand  (status: in use (W4-03, 1 Dec))
+
+**Used for:** `tests/e2e/accessibility.spec.ts`, 12 guest pages + 5 role screens, run on every `npm run e2e`.
+
+**Alternatives we considered:** keep relying only on the manual Lighthouse runs from W4-04 (12 Nov); a paid accessibility scanning service.
+
+**Why this one:**
+- **It runs on every push, for free.** Lighthouse was a one-off, by-hand check of 3 pages before the whole redesign. A future change that breaks a label, a contrast ratio or a missing `aria-*` attribute is caught automatically, on every page a guest can reach plus one screen per role, not just the 3 pages someone remembered to re-check.
+- **It reuses the same `/dev/*` previews and `page.route()` fakes** the other role-specific specs already use, so no new login system or test-only backend was needed.
+- **axe-core is the same engine Lighthouse's own accessibility score is built on** (both implement the WCAG 2.1 rule set), so this is not a second, different bar to meet.
+
+**What we give up:** axe only catches what is mechanically checkable (contrast, labels, roles, landmarks); it cannot tell us whether the big button is actually easy for an 80-year-old to understand. That is what the usability test (W4-05) is for.
+
+**We would reconsider if:** axe's checks started producing many false positives on our own design system; we have not seen that.
+
 ### Vitest 5 (5.1.0) + V8 coverage  (status: in use)
 
 **Used for:** unit tests (engine, helpers, services), with a coverage report (`npm run test:coverage`).
@@ -3248,6 +3263,7 @@ If you're not sure about a free-tier limit or a price, don't write a number: wri
 
 ## 13. Change history
 
+- 2026-12-01 · W4-03: new entry "Automated accessibility checks with axe, instead of only Lighthouse by hand"
 - 2026-11-27 · release check (Alex): new entry in section 4 "Help screenshots from the preview pages with made-up data"; the AI layer (section 6) marked dropped everywhere.
 - 2026-11-27 · Phase 6 (Alex): new entries in section 9 "Juror demo kit: an invite + a quick registration", "Time-to-answer as a read-only SQL file", "„Изпратете анонимно на картата“ from the red screen", "Family dashboard: two tabs"
 - 2026-11-26 · P-03 landing v4 + navigation (Alex): new entries in section 4 "Landing v4: five sections and an interactive story" and "Role-aware navigation with the same items in the header and the dock"; the sticky-storytelling and SVG-illustration entries marked replaced/removed; the real-engine demo moved to the safety net.

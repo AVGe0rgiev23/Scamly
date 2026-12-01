@@ -30,26 +30,27 @@ These are part of the app that runs on the server and in the browser.
 
 These are only used while writing, checking, testing and building the code.
 
-| Package                | Version | Licence    | What we use it for                                        |
-| ---------------------- | ------- | ---------- | --------------------------------------------------------- |
-| @playwright/test       | 1.63.0  | Apache-2.0 | End-to-end tests in a real browser                        |
-| @tailwindcss/turbopack | 4.3.4   | MIT        | Lets the Next.js bundler process Tailwind CSS             |
-| @types/leaflet         | 1.9.22  | MIT        | TypeScript types for Leaflet (brings @types/geojson, MIT) |
-| @types/node            | 22.20.5 | MIT        | TypeScript types for Node.js                              |
-| @types/qrcode          | 1.5.6   | MIT        | TypeScript types for qrcode                               |
-| @types/react           | 19.3.0  | MIT        | TypeScript types for React                                |
-| @types/react-dom       | 19.3.0  | MIT        | TypeScript types for React DOM                            |
-| @types/web-push        | 3.6.4   | MIT        | TypeScript types for web-push                             |
-| @vitest/coverage-v8    | 5.1.0   | MIT        | Test coverage reports                                     |
-| eslint                 | 9.39.5  | MIT        | Finds bugs and bad patterns in the code                   |
-| eslint-config-next     | 16.4.6  | MIT        | Next.js, React and TypeScript lint rules                  |
-| eslint-config-prettier | 10.1.8  | MIT        | Stops ESLint and Prettier from fighting                   |
-| prettier               | 3.9.10  | MIT        | Formats the code the same way for everyone                |
-| tailwindcss            | 4.3.4   | MIT        | Utility CSS classes for styling                           |
-| tsx                    | 4.23.15 | MIT        | Runs the local TypeScript demo seed with existing imports |
-| typescript             | 5.9.3   | Apache-2.0 | Type checking                                             |
-| vite                   | 8.3.5   | MIT        | Build tool that Vitest runs on                            |
-| vitest                 | 5.1.0   | MIT        | Unit tests                                                |
+| Package                | Version | Licence    | What we use it for                                                             |
+| ---------------------- | ------- | ---------- | ------------------------------------------------------------------------------ |
+| @axe-core/playwright   | 4.14.1  | MPL-2.0    | Automated accessibility checks (WCAG 2.1 A/AA) in the end-to-end tests (W4-03) |
+| @playwright/test       | 1.63.0  | Apache-2.0 | End-to-end tests in a real browser                                             |
+| @tailwindcss/turbopack | 4.3.4   | MIT        | Lets the Next.js bundler process Tailwind CSS                                  |
+| @types/leaflet         | 1.9.22  | MIT        | TypeScript types for Leaflet (brings @types/geojson, MIT)                      |
+| @types/node            | 22.20.5 | MIT        | TypeScript types for Node.js                                                   |
+| @types/qrcode          | 1.5.6   | MIT        | TypeScript types for qrcode                                                    |
+| @types/react           | 19.3.0  | MIT        | TypeScript types for React                                                     |
+| @types/react-dom       | 19.3.0  | MIT        | TypeScript types for React DOM                                                 |
+| @types/web-push        | 3.6.4   | MIT        | TypeScript types for web-push                                                  |
+| @vitest/coverage-v8    | 5.1.0   | MIT        | Test coverage reports                                                          |
+| eslint                 | 9.39.5  | MIT        | Finds bugs and bad patterns in the code                                        |
+| eslint-config-next     | 16.4.6  | MIT        | Next.js, React and TypeScript lint rules                                       |
+| eslint-config-prettier | 10.1.8  | MIT        | Stops ESLint and Prettier from fighting                                        |
+| prettier               | 3.9.10  | MIT        | Formats the code the same way for everyone                                     |
+| tailwindcss            | 4.3.4   | MIT        | Utility CSS classes for styling                                                |
+| tsx                    | 4.23.15 | MIT        | Runs the local TypeScript demo seed with existing imports                      |
+| typescript             | 5.9.3   | Apache-2.0 | Type checking                                                                  |
+| vite                   | 8.3.5   | MIT        | Build tool that Vitest runs on                                                 |
+| vitest                 | 5.1.0   | MIT        | Unit tests                                                                     |
 
 ## Notable indirect dependencies
 
