@@ -167,6 +167,6 @@ for (const next of ["https://evil.example/", "//evil.example/", "/\\evil.example
       page.getByRole("main").getByRole("link", { name: bg.auth.toRegister }),
     ).toHaveAttribute("href", "/registratsia");
     await login(page);
-    await expect(page).toHaveURL(/localhost:\d+\/family$/);
+    await expect(page).toHaveURL("/family");
   });
 }

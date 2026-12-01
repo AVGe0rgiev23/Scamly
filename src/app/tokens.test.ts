@@ -13,7 +13,10 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { HALO_PALETTE } from "@/components/ui/halo/haloMath";
 
-const css = readFileSync(path.join(import.meta.dirname, "globals.css"), "utf8");
+const css = readFileSync(path.join(import.meta.dirname, "globals.css"), "utf8").replaceAll(
+  "\r\n",
+  "\n",
+);
 
 // A colour as red, green, blue (0–255) and alpha (0–1), like a Python namedtuple.
 type Rgba = { r: number; g: number; b: number; a: number };

@@ -753,6 +753,8 @@ Status labels: **in use** = it's in the repo now. **decided, not built yet (week
 
 ### Safe `next` redirect after login (vs an open redirect, vs no redirect)  (status: in use (`safeNextPath()` in `src/config/routes.ts`, W2-14))
 
+The browser test resolves `/family` against Playwright's configured base URL. This checks both the destination path and the origin on local and deployed runs.
+
 **Used for:** „Вход“ / „Регистрация“ on the invite page link to `/vhod?next=/pokana?t=…`; after login the form opens `next` instead of the role's home page.
 
 **Alternatives we considered:** use `next` as it is (open redirect); no `next` at all (the person opens the invite link again after login); keep the invite in `sessionStorage`; an allowlist of exact pages.
@@ -2459,6 +2461,8 @@ The whole section is history: the AI layer was **dropped by D35 (21 Nov)** and n
 - The Next.js rules (React hooks, Core Web Vitals) come ready-made for ESLint.
 - "Code quality: standards, valid code" is scored, and CI fails on lint or format errors.
 - No discussions about formatting between us; Prettier decides.
+- Automatic line-ending detection lets Windows and Linux check the same code without rewriting files solely because Git checked them out with different line endings.
+- The admin pagination test allows extra time for its full-size fixture while other unit tests keep the default timeout.
 
 **What we give up:**
 - Two tools and two config files; Biome would be faster and simpler.

@@ -1688,6 +1688,8 @@ The button is there **only** when the browser has speech recognition **and** the
 
 ### 3.37 Invite page `/pokana` and the safe `next` after login (W2-14)
 
+The invite browser test checks that unsafe redirect values send a family account to `/family` on the configured test site. The same assertion works locally and against the deployed site.
+
 #### What it does
 
 The relative who got an invite link (3.28) opens `/pokana?t=<token>`:
@@ -2325,7 +2327,7 @@ Finds bugs, type errors and messy formatting before code reaches `main`.
 |---|---|---|
 | TypeScript, strict | `tsconfig.json` | `strict: true` (no hidden `any`, `null` must be handled), `noUncheckedIndexedAccess: true` (`list[i]` may be `undefined`, like Python's `dict.get()` may return `None`). `@/…` means `src/…`. |
 | ESLint | `eslint.config.mjs` | Next.js + React rules (Core Web Vitals problems are errors) and typescript-eslint rules. `eslint-config-prettier` comes last and switches off style rules that would fight Prettier. Generated folders are ignored. |
-| Prettier | `.prettierrc`, `.prettierignore` | Formatting: semicolons, double quotes, trailing commas, 100 characters per line. `docs/` is formatted by hand. |
+| Prettier | `.prettierrc`, `.prettierignore` | Formatting: semicolons, double quotes, trailing commas, 100 characters per line. Prettier preserves the checkout's consistent line endings. The CSS contrast test reads both CRLF and LF. `docs/` is formatted by hand. |
 | EditorConfig | `.editorconfig` | UTF-8, LF line endings, 2 spaces. |
 | Node version | `.nvmrc` (22), `package.json` `engines` | Everyone and CI use Node 22. |
 | Exact versions | `.npmrc` (`save-exact=true`), `package-lock.json` | `npm install x` saves `16.4.6`, not `^16.4.6`, so a library can't change under us. |
@@ -2341,6 +2343,8 @@ npm scripts (`package.json`):
 | `npm run e2e` | Playwright (builds and starts the app itself) |
 | `npm run test:db` | `scripts/db/test-local.sh` (database tests without Docker, section 6.4) |
 | `npm run format` / `format:check` | Prettier write / check only |
+
+The admin statistics pagination test exercises 20 full pages of fixtures. It has a 20-second test timeout for slower development machines.
 | **`npm run check`** | **`lint` → `typecheck` → `format:check` → `test`**, stopping at the first failure |
 
 `npm run check` is what we run before every push. It does **not** run the build, the e2e tests or the database tests; CI runs those.

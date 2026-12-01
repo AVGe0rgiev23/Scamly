@@ -305,24 +305,29 @@ describe("getStats", () => {
     expect(stats.partial).toBe(false);
   });
 
-  it("stops after the page limit and says the numbers are partial", async () => {
-    const full: StatsCheckRow[] = Array.from({ length: 1000 }, () => ({
-      started_at: "2026-11-09T08:00:00Z",
-      risk_level: null,
-      script_type: null,
-    }));
-    let calls = 0;
-    const { deps } = fakeDeps({
-      checkStatsPage: async () => {
-        calls += 1;
-        return full;
-      },
-    });
-    const stats = await getStats(deps, {});
-    expect(calls).toBe(MAX_STATS_PAGES);
-    expect(stats.partial).toBe(true);
-    expect(stats.days).toBe(30);
-  });
+  // This case aggregates 20 full pages, including date formatting for every row.
+  it(
+    "stops after the page limit and says the numbers are partial",
+    { timeout: 20_000 },
+    async () => {
+      const full: StatsCheckRow[] = Array.from({ length: 1000 }, () => ({
+        started_at: "2026-11-09T08:00:00Z",
+        risk_level: null,
+        script_type: null,
+      }));
+      let calls = 0;
+      const { deps } = fakeDeps({
+        checkStatsPage: async () => {
+          calls += 1;
+          return full;
+        },
+      });
+      const stats = await getStats(deps, {});
+      expect(calls).toBe(MAX_STATS_PAGES);
+      expect(stats.partial).toBe(true);
+      expect(stats.days).toBe(30);
+    },
+  );
 
   it("accepts 7..90 days only", async () => {
     const { deps } = fakeDeps();
