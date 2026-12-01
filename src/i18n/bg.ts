@@ -614,6 +614,21 @@ export const bg = {
     alreadyAnswered: "На този въпрос вече е отговорено или времето за отговор е изтекло.",
     busy: "Въпросът вече се изпраща. Опитайте отново след малко.",
   },
+  // „Scamly Пазител“ backend (IDEAS.md #22, BUILD_PLAN 5c, src/server/services/
+  // pazitelService.ts). The native Android app (branch feature/pazitel-android)
+  // shows its own on-screen banner in Kotlin; these three are only the web push
+  // this server sends to the family when a call rings. {person} = the protected
+  // person's name; {count} = how many times the number has been reported.
+  pazitel: {
+    hiddenTitle: "Внимание: скрит номер",
+    hiddenBody: "{person} получава обаждане със скрит номер точно сега.",
+    reportedTitle: "Внимание: докладван номер",
+    reportedBody: "{person} получава обаждане от номер, докладван {count} пъти в Scamly.",
+    unknownTitle: "Непознат номер звъни",
+    unknownBody: "{person} получава обаждане с непознат номер точно сега.",
+    // Used for {person} when the protected person's name is somehow unknown.
+    someone: "Близкият ви",
+  },
   // „Провери истинския“ on the older person's phone (P-06, IdentityAsk*.tsx).
   // Few words, big text. {name} = the family member as the contact list calls them.
   // The texts avoid „той“ / „тя“, because we do not know if {name} is a man or a woman.

@@ -742,6 +742,52 @@ sequenceDiagram
   Note over M: No answer in 45 s → POST {claimedUserId: Ivan, askedUserId: next member},<br/>„Знаеш ли дали наистина е Иван?“, reminder, check verdict
 ```
 
+## 5c. „Scamly Пазител“: the ringing-call guardian (future work, planned 1 Dec)
+
+Not built before the defense; native Android, `IDEAS.md` #22, slide in W5-03. **Removed from this plan for now:** „Scamly Слух“ (listening to the call's words once answered, `IDEAS.md` #21) is parked as an idea only — a separate mechanism (speech-to-text, after she has answered), with no dependency on this design and none depending on it.
+
+One small Android app, one background call-state listener (the same mechanism Viber and Truecaller use — not the exclusive "default call-screening app" role, so several apps can run it side by side). The moment the phone starts ringing, **one classification fires two effects together**, so the banner and the family ping can never disagree about what happened.
+
+**Classification (before she answers, while the phone is still ringing):**
+
+| Tier | Condition | Banner (always shown, works offline) | Family ping |
+|---|---|---|---|
+| Silent | number is in her contacts | none | none |
+| Unknown | not in contacts, not hidden, not reported (or the report lookup was slow/offline) | „Непознат номер.“ + pre-warning | yes, **rate-limited**: at most once per protected person every 10 min |
+| Reported | the hashed number matches a report already in Scamly (one quick read-only API call) | „Докладван номер в Scamly ({N} пъти).“ + pre-warning | yes, always — rare enough signal to never rate-limit |
+| Hidden | caller ID withheld (CLIR) | „Скрит номер.“ + pre-warning | yes, always — rare enough signal to never rate-limit |
+
+**The pre-warning line, the same on every banner** — our hard rule HR6 (4.6) shown early instead of waited for:
+„Ако ви каже, че е близък и иска пари — спрете, затворете и проверете с истинския.“
+
+**The family ping text**, reusing the existing „Провери истинския“ push/alert pipeline unchanged — the native app is only a new trigger source, not new backend:
+„Мама получава обаждане с [скрит / докладван / непознат] номер точно сега.“
+
+**Rules that keep the design consistent:**
+1. The banner never needs the network to appear: "hidden caller ID" and "in contacts" are both purely local checks. Only the "reported" lookup needs one API call; if it is slow or the phone is offline, the banner simply shows the weaker "Unknown" tier instead of blocking the ring.
+2. The banner follows the call state: it appears when ringing starts and disappears the moment the call is answered or missed. It never lingers over an active call.
+3. Only the Unknown tier is rate-limited. Hidden and Reported are rare enough on a real phone that they always reach the family immediately.
+4. **Known, accepted limitation:** a legitimate caller can also withhold their number (some workplaces do), and such a call can never be matched against her contacts — there is no number to match against. It always shows red. This is a deliberate trade-off (a false alarm costs less than a missed warning), not a bug to fix later.
+5. Both effects come from one classification call, not two paths that could disagree.
+
+```mermaid
+stateDiagram-v2
+  [*] --> Idle
+  Idle --> Ringing: call state changes
+  Ringing --> Classify: read the number, or see it is hidden
+  Classify --> Silent: in contacts
+  Classify --> Hidden: caller ID withheld
+  Classify --> Reported: hashed number matches a report
+  Classify --> Unknown: not in contacts, not hidden, not reported (or lookup failed/slow)
+  Silent --> [*]: no banner, no ping
+  Hidden --> Announce
+  Reported --> Announce
+  Unknown --> Announce
+  Announce --> [*]: banner shown + family pinged (Unknown is rate-limited; Hidden/Reported are not)
+```
+
+**Needs:** `READ_PHONE_STATE` + `READ_CALL_LOG` permissions, "draw over other apps" permission, one new read-only API endpoint (look up a hashed number's report count), and the existing push/alert pipeline as the only delivery channel for the family ping.
+
 ## 6. Week-by-week tasks
 
 **Assumptions.** About **10–12 hours per person per week** next to school. Estimates are *your* time: reviewing, testing, understanding and defending the code, plus any coding you do yourselves. They don't count the AI agent's typing time. Each task = 1 GitHub issue.
