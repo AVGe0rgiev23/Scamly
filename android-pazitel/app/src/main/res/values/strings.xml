@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Banner and setup texts (BUILD_PLAN 5c). The web app's own texts live in
+  src/i18n/bg.ts; this file is the Kotlin side's equivalent — kept here, not there,
+  because this app is a separate project the web build never touches.
+-->
+<resources>
+    <string name="app_name">Scamly Пазител</string>
+
+    <!-- SetupActivity -->
+    <string name="setup_title">Свържете този телефон</string>
+    <string name="setup_code_hint">6-цифрен код от семейния панел</string>
+    <string name="setup_button">Свържи</string>
+    <string name="setup_need_permissions">Първо разрешете достъп до обажданията, контактите и показване върху други приложения.</string>
+    <string name="setup_grant_permissions">Разреши достъп</string>
+    <string name="setup_grant_overlay">Разреши показване върху други приложения</string>
+    <string name="setup_success">Телефонът е свързан. Пазителят следи за измамни обаждания.</string>
+    <string name="setup_error">Кодът е грешен или е изтекъл. Поискайте нов от семейния панел.</string>
+
+    <!-- The three banners, over the ringing screen (BUILD_PLAN 5c). Every one ends
+         with the same pre-warning line, our hard rule HR6 shown early. -->
+    <string name="banner_pre_warning">Ако ви каже, че е близък и иска пари — спрете, затворете и проверете с истинския.</string>
+    <string name="banner_hidden_title">Скрит номер.</string>
+    <string name="banner_reported_title">Докладван номер в Scamly (%1$d пъти).</string>
+    <string name="banner_unknown_title">Непознат номер.</string>
+    <string name="banner_open_scamly">Отвори Scamly</string>
+</resources>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  „Scamly Пазител“ (IDEAS.md #22, BUILD_PLAN 5c, task PZ-05).
+
+  Four permissions, each granted once by the family member who sets this up on the
+  protected person's phone (BUILD_PLAN 5c §"Needs"):
+    READ_PHONE_STATE / READ_CALL_LOG  - see a call start ringing, and its number
+                                         (or that it is hidden).
+    READ_CONTACTS                     - the "Silent" tier: a saved contact is never
+                                         shown a banner and never pings the family.
+    SYSTEM_ALERT_WINDOW ("draw over other apps") - the banner itself; requested at
+                                         runtime via Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                                         not a normal runtime permission dialog.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:icon="@android:drawable/ic_dialog_alert"
+        android:theme="@style/Theme.Pazitel">
+
+        <activity
+            android:name=".SetupActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          PHONE_STATE is one of the actions Android 8+ still allows a manifest
+          (implicit) receiver for — it is NOT in the restricted/exempted list that
+          needs a registerReceiver() call at runtime instead. VERIFY this still holds
+          on whatever compileSdk/targetSdk Android Studio ends up using; if the
+          receiver silently never fires on a real phone, re-register it at runtime
+          in SetupActivity.onCreate() as a fallback.
+        -->
+        <receiver
+            android:name=".CallStateReceiver"
+            android:exported="true"
+            android:permission="android.permission.READ_PHONE_STATE">
+            <intent-filter>
+                <action android:name="android.intent.action.PHONE_STATE" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+</manifest>
