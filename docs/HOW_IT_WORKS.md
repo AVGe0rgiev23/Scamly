@@ -2,6 +2,8 @@
 
 The [printable competition leaflet](competition/scamly-leaflet-bg.pdf) shows the call-check steps and links to the live app through a printed URL and QR code.
 
+The [competition documentation draft](competition/Scamly.docx) describes the app, the team's contributions and verification, with screenshots of the call-check and family experience.
+
 > **How to use this file**
 >
 > - This file explains **what works, how it works and why it works like that**, for every part of Scamly that exists in the code today. It is for us (Alex and Roberta), for the documentation and for the oral defense.

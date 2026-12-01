@@ -24,6 +24,8 @@
 
 **1 December, W5-02.** A one-page A4 leaflet gives families the call-check steps in Bulgarian and includes both a readable address and a scannable link to the app.
 
+**1 December, W5-01.** The editable Word draft follows the planned competition format and uses placeholders so the team can fill in private details outside the public repository.
+
 This file answers the jury question **"why this and not something else?"** for every technology, library, service, tool and important design choice in Scamly. It's written for us (Alex and Roberta) so we can defend each choice in our own words. Each entry is honest: it says what we gain **and what we lose**.
 
 Our constraints, which most answers come back to:
