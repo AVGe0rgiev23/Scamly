@@ -26,6 +26,7 @@ const JUROR = {
 
 // Runs scripts/demo-kit.ts with the local keys of this test run (never .env.local).
 function demoKit(...args: string[]): string {
+  if (!LOCAL) throw new Error("The demo kit test requires a loopback Supabase URL.");
   return execFileSync(
     process.execPath,
     [
@@ -37,7 +38,13 @@ function demoKit(...args: string[]): string {
     ],
     {
       encoding: "utf8",
-      env: { ...process.env, SCAMLY_DEMO_KIT: "1", SCAMLY_DEMO_SITE_URL: "http://localhost:3100" },
+      // Only this test child can run the demo command in CI against its disposable database.
+      env: {
+        ...process.env,
+        CI: undefined,
+        SCAMLY_DEMO_KIT: "1",
+        SCAMLY_DEMO_SITE_URL: "http://localhost:3100",
+      },
     },
   );
 }

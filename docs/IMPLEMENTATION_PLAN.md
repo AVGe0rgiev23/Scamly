@@ -161,7 +161,7 @@ Task details (dependencies, "done when", hours per person) are in `BUILD_PLAN.md
 | W2-11 | E2E: button → alert → acknowledge → message | Alex (leads) + Roberta | ✅ (Alex, 12 Nov) · two browsers on a real local Supabase (Auth, RLS, Realtime), no faked API: login → add person → pairing code → pair → big button → red verdict → live alert → „Обаждам ѝ се сега“ → name on grandma's phone; `npm run e2e:roundtrip`, CI job *roundtrip*; green 3 × 3 |
 | W2-12 | `docs/learning/week-2.md` | Alex + Roberta | Roberta's screens and PWA notes written · Alex's Realtime, push and e-mail notes pending |
 | W2-13 | Site layout + home page (D22) | Roberta | ✅ 5 Nov: header + logo + nav, compact theme switch, footer, home page with the 3 steps, e2e |
-| W2-14 | `/pokana` invite page (D23) | Roberta | ✅ 6 Nov · token sent at once, removed from the address, `no-referrer`; safe `next` after login; `invite.spec.ts` · live redeem with two real accounts pending |
+| W2-14 | `/pokana` invite page (D23) | Roberta | ✅ 6 Nov · token sent at once, removed from the address, `no-referrer`; safe `next` after login; `invite.spec.ts` · 1 Dec: two separate disposable family accounts verified on production. The guest redeemed the invite after registration, the token disappeared from the address, and a check from a paired browser appeared in the guest's alerts without reload. Both accounts were cleaned up. |
 
 ### Weeks 3–5
 
@@ -192,11 +192,11 @@ Task details (dependencies, "done when", hours per person) are in `BUILD_PLAN.md
 | W4-04 | Lighthouse (mobile, slow 4G): landing, protected home, map | Alex | ✅ 12 Nov: performance 94–100, accessibility 100, CLS 0 on all three; fixed favicon 404, Zod eval probe (CSP), map link colour-only; SEO 60 live comes from Vercel's `noindex` on `*.vercel.app` (100 locally) · `docs/evidence/lighthouse-2026-11-12.md` |
 | W4-05 | Usability test with 3–5 older relatives | Alex + Roberta | ⬜ |
 | W4-06 | Proofreading of `bg.ts` (incl. the new `landing` texts and FAQ from the redesign) | Roberta | ✅ Landing page, FAQ, reports and installation copy reviewed |
-| W4-07 | Privacy notice + account deletion/export | Roberta | ✅ API tests, browser smoke test and isolated SQL cascade check · full database CI and deployment migration pending |
+| W4-07 | Privacy notice + account deletion/export | Roberta | ✅ API and database CI passed. 1 Dec: production returned the private JSON attachment with the disposable family profile, linked person and identity-check section. Self-deletion returned 200 and the deleted session then returned 401. The database CI covers the paired-login cascade. |
 | W4-08 | Release: freeze `main`, tag `v1.0.0`, production demo accounts | Alex + Roberta | ⬜ |
 | W4-09 | **Register on the tournament site by 27.11** | Alex + Roberta | ⬜ |
 
-Open items from Weeks 1–3 (live checks): W1-13 `HEALTH_URL` secret + Supabase Site URL (Alex) · W2-05 push on a real phone (Alex) · ~~W2-06 real Brevo e-mail~~ (e-mail off since P-02) · W2-09 install + push on a phone (Roberta, part of P-01) · ~~W2-10 Bulgarian voice on a phone~~ (voice hidden since P-02) · W2-14 live invite with two accounts (Roberta) · ~~W3-09 production migration + Cron~~ (escalation removed in P-02) · learning notes W1-14, W2-12, W3-11 (Alex's sections).
+Open items from Weeks 1–3 (live checks): W1-13 `HEALTH_URL` secret + Supabase Site URL (Alex) · W2-05 push on a real phone (Alex) · ~~W2-06 real Brevo e-mail~~ (e-mail off since P-02) · W2-09 install + push on a phone (Roberta, part of P-01) · ~~W2-10 Bulgarian voice on a phone~~ (voice hidden since P-02) · ~~W3-09 production migration + Cron~~ (escalation removed in P-02) · learning notes W1-14, W2-12, W3-11 (Alex's sections).
 
 | ID range | Theme | Status |
 |---|---|---|

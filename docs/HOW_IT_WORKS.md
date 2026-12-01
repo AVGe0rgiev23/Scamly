@@ -2228,6 +2228,8 @@ The scam borrows any close relationship, so „баба“-only wording would hi
 
 ### 3.51 Juror demo kit: `npm run demo:kit` and `npm run demo:reset` (P-12, IDEAS #39)
 
+The round-trip test runs the demo CLI in a child process only after checking that the Supabase URL is on loopback. The child uses the test database configuration and omits the CI flag. Ordinary CI invocations still hit the CLI's CI guard.
+
 #### What it does
 
 For the defense: a QR code on a slide turns a juror's own phone into "the real Георги" of a demo family. The juror scans it, registers in a few taps and is placed **first** in Мария's list; Мария's demo phone presses the big button, says the caller claims to be Георги, and the juror answers „Не съм аз“ live. After the demo one command removes the juror again. Step by step: [`docs/evidence/demo-kit.md`](./evidence/demo-kit.md).
