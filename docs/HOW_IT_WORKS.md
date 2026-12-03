@@ -2449,6 +2449,8 @@ Lighthouse (W4-04) only ever checked 3 pages by hand, once, on 12 Nov, before th
 
 27 Nov → 1 Dec redesign done; axe added 1 Dec: 17 pages/screens × 2 screen sizes = 34 checks, **0 violations**. Part of the normal `npm run e2e` run (333 tests total, 1 skipped, after this addition).
 
+**A real violation this caught, 3 Dec:** on a fresh container, the home page's first scan failed twice (`color-contrast`), reproducibly on a cold navigation only — the second scan in the same browser session always passed. Traced to the hero's one-time entrance animation (`landing.css`, `@keyframes landing-scene-in`, the two-phone demo "rises into place" on first paint): it faded the whole group's `opacity` from 0 to 1 over 1.1 s, and mid-fade the island's always-black-on-white text (`.landing-phone-island`) blended toward the page's own backdrop colour, dropping under the 4.5:1 ratio for a fraction of a second — real for a first-time visitor, not just a test artefact. Fixed by dropping `opacity` from the keyframe and keeping only the `translateY` slide: the same visual "rise into place," with no colour ever in motion. Verified with 10 fresh-context axe scans (5 desktop, 5 Pixel 5) after the fix, all clean, then the whole suite once (333 passed, 1 skipped).
+
 ### 4.4 CI (GitHub Actions)
 
 #### What it does
